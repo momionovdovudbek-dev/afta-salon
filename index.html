@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Motors | Premium Avtosalon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B5952F',
+                        },
+                        dark: {
+                            950: '#070709',
+                            900: '#0D0D11',
+                            800: '#15151C',
+                            700: '#22222E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #F3F4F6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333344;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        .glass-nav {
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(7,7,9,0.95) 0%, rgba(7,7,9,0.7) 50%, rgba(7,7,9,0.3) 100%),
+                        linear-gradient(to top, rgba(7,7,9,1) 0%, rgba(7,7,9,0) 30%);
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-dark-950">
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-dark-950 font-bold text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+                        A
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold tracking-wide text-white leading-none">APEX <span class="text-gold-500">MOTORS</span></span>
+                        <span class="text-[10px] tracking-[0.22em] text-gray-400 uppercase mt-0.5">Premium Avtosalon</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-gold-400 transition">Bosh sahifa</a>
+                    <a href="#catalog" class="hover:text-gold-400 transition">Avtomobillar</a>
+                    <a href="#features" class="hover:text-gold-400 transition">Afzalliklar</a>
+                    <a href="#about" class="hover:text-gold-400 transition">Biz haqimizda</a>
+                    <a href="#contact" class="hover:text-gold-400 transition">Aloqa</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold text-sm transition shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-steering-wheel"></i>
+                        <span>Test-drayvga yozilish</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Menyuni ochish" class="lg:hidden p-2.5 rounded-xl bg-dark-800 border border-white/10 text-gray-200 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-dark-900 border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-gray-200 hover:text-gold-400 font-medium">Bosh sahifa</a>
+            <a href="#catalog" class="block py-2 text-gray-200 hover:text-gold-400 font-medium">Avtomobillar</a>
+            <a href="#features" class="block py-2 text-gray-200 hover:text-gold-400 font-medium">Afzalliklar</a>
+            <a href="#about" class="block py-2 text-gray-200 hover:text-gold-400 font-medium">Biz haqimizda</a>
+            <a href="#contact" class="block py-2 text-gray-200 hover:text-gold-400 font-medium">Aloqa</a>
+            <a href="#contact" class="mt-3 flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gold-500 text-dark-950 font-semibold">
+                <i class="fa-solid fa-steering-wheel"></i> Test-drayvga yozilish
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Image -->
+        <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1920&q=85" 
+             alt="Luxury Sports Car" 
+             class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+             onerror="this.src='https://placehold.co/1920x1080/0D0D11/D4AF37?text=APEX+MOTORS'">
+        <!-- Overlays -->
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    2026-yilgi yangi kolleksiya mavjud
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Orzuyingizdagi <span class="text-gold-400">Premium</span> Avtomobilni Kashf Eting
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                    Dunyoning yetakchi brendlaridan rasmiy kafolatga ega yangi va tanlangan lyuks avtomobillar. Qulay lizing, tezkor rasmiylashtirish va individual test-drayv xizmati.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#catalog" class="px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold text-sm sm:text-base transition shadow-lg shadow-gold-500/25 flex items-center gap-2">
+                        <span>Avtomobillarni ko'rish</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-gold-400"></i>
+                        <span>Test-drayv</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-white/10 max-w-lg">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-white">120+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Avtomobillar</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-gold-400">5 yil</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Rasmiy kafolat</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-white">2 500+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Mamnun mijozlar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FILTER & CATALOG SECTION -->
+    <section id="catalog" class="py-20 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em]">Katalog</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Tanlangan Avtomobillar</h2>
+                    <p class="text-gray-400 mt-2 max-w-lg">Har bir avtomobil to'liq texnik ko'rikdan o'tkazilgan va rasmiy hujjatlar bilan ta'minlangan.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="searchInput" placeholder="Marka yoki model qidirish..." 
+                           class="w-full pl-11 pr-4 py-3 rounded-xl bg-dark-800 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition text-sm">
+                </div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10" id="filterButtons">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 text-dark-950 transition">
+                    Barchasi
+                </button>
+                <button data-category="Sedan" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-dark-800 text-gray-300 border border-white/10 hover:border-gold-500/50 transition">
+                    Sedan
+                </button>
+                <button data-category="SUV" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-dark-800 text-gray-300 border border-white/10 hover:border-gold-500/50 transition">
+                    Krossover / SUV
+                </button>
+                <button data-category="Elektromobil" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-dark-800 text-gray-300 border border-white/10 hover:border-gold-500/50 transition">
+                    Elektromobil
+                </button>
+                <button data-category="Sportkar" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-dark-800 text-gray-300 border border-white/10 hover:border-gold-500/50 transition">
+                    Sportkar
+                </button>
+            </div>
+
+            <!-- Cars Grid -->
+            <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+
+            <!-- Empty Search Result -->
+            <div id="noResults" class="hidden text-center py-16 bg-dark-900 rounded-2xl border border-white/5">
+                <i class="fa-solid fa-car-burst text-4xl text-gray-600 mb-3"></i>
+                <p class="text-lg font-semibold text-white">Afsuski, avtomobil topilmadi</p>
+                <p class="text-sm text-gray-400 mt-1">Boshqa so'z bilan qidirib ko'ring yoki filtrni "Barchasi" holatiga qaytaring.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FEATURES SECTION (Afzalliklar) -->
+    <section id="features" class="py-20 bg-dark-900 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em]">Afzalliklarimiz</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Nima uchun aynan Apex Motors?</h2>
+                <p class="text-gray-400 mt-3">Biz mijozlarimizga nafaqat avtomobil, balki ishonch, qulaylik va yuqori darajadagi servisni taklif qilamiz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-white/10 hover:border-gold-500/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Rasmiy Kafolat</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Barcha yangi avtomobillarga 5 yilgacha yoki 150 000 km masofaga rasmiy ishlab chiqaruvchi kafolati.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-white/10 hover:border-gold-500/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Lizing va Kredit</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Boshlang'ich 20% to'lov bilan 1 yildan 5 yilgacha qulay shartlarda avtokredit va lizing rasmiylashtirish.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-white/10 hover:border-gold-500/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-road"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Bepul Test-Drayv</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Xarid qilishdan oldin istagan modelingizni shahar ko'chalarida sinab ko'ring va qulayligiga ishonch hosil qiling.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-white/10 hover:border-gold-500/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Rasmiy Servis</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Original ehtiyot qismlar va malakali mutaxassislar yordamida tezkor va sifatli texnik xizmat ko'rsatish.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (Biz haqimizda) -->
+    <section id="about" class="py-20 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Apex Motors Showroom" 
+                         class="w-full h-[380px] sm:h-[440px] object-cover"
+                         onerror="this.src='https://placehold.co/800x600/15151C/D4AF37?text=APEX+SHOWROOM'">
+                    <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-dark-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                        <div>
+                            <p class="text-gold-400 font-bold text-xl">10+ yillik tajriba</p>
+                            <p class="text-xs text-gray-300">O'zbekiston avtomobil bozorida</p>
+                        </div>
+                        <i class="fa-solid fa-award text-3xl text-gold-500"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em]">Biz haqimizda</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-5">Mukammallik va ishonch uyg'unligi</h2>
+                    <p class="text-gray-300 leading-relaxed mb-5">
+                        <strong class="text-white">Apex Motors</strong> — bu shunchaki avtosalon emas, balki avtomobil ishqibozlari uchun zamonaviy markaz. Biz 2016-yildan buyon mijozlarga BMW, Mercedes-Benz, Porsche, Tesla, Audi va Toyota kabi jahon brendlarining eng sara modellarini yetkazib berib kelmoqdamiz.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Har bir mijozga shaxsiy menejer biriktiriladi, shuning uchun avtomobil tanlashdan tortib hujjatlarni rasmiylashtirishgacha bo'lgan barcha jarayonlar qulay va shaffof amalga oshiriladi.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-400"></i> Yevropa, AQSh va Koreyadan to'g'ridan-to'g'ri buyurtma asosida yetkazish</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-400"></i> Trade-in dasturi: eski avtomobilingizni yangisiga almashtirish</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-400"></i> To'liq sug'urta (KASKO va OSAGO) va davlat raqami olishda yordam</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT & TEST DRIVE FORM -->
+    <section id="contact" class="py-20 bg-dark-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.2em]">Aloqa</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Test-drayvga yoziling</h2>
+                        <p class="text-gray-400 mt-3 leading-relaxed">
+                            Formani to'ldiring va mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanib, qulay vaqtga test-drayvni belgilaydi.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-800 border border-white/10">
+                            <div class="w-11 h-11 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Manzilimiz</p>
+                                <p class="text-sm text-gray-400 mt-0.5">Samarqand sh., Mirzo Ulug'bek ko'chasi, 45-uy</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-800 border border-white/10">
+                            <div class="w-11 h-11 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Telefon raqam</p>
+                                <a href="tel:+998901234567" class="text-sm text-gold-400 hover:underline mt-0.5 block">+998 (90) 123-45-67</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-800 border border-white/10">
+                            <div class="w-11 h-11 rounded-lg bg-gold-500/15 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Ish vaqti</p>
+                                <p class="text-sm text-gray-400 mt-0.5">Har kuni: 09:00 – 20:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="p-6 sm:p-8 rounded-2xl bg-dark-800 border border-white/10 shadow-xl space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-2">Ismingiz *</label>
+                                <input type="text" required id="clientName" placeholder="Masalan: Jasur Alimov"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-2">Telefon raqamingiz *</label>
+                                <input type="tel" required id="clientPhone" placeholder="+998 90 123 45 67"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-2">Qiziqtirgan avtomobil</label>
+                            <select id="clientCar" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-white focus:outline-none focus:border-gold-500 text-sm">
+                                <option value="Tanlanmagan">Avtomobilni tanlang...</option>
+                                <!-- JS orqali avtomobil nomlari qo'shiladi -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-2">Qo'shimcha xabar</label>
+                            <textarea id="clientMessage" rows="4" placeholder="Test-drayv vaqti yoki savollaringizni yozing..."
+                                      class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold text-sm sm:text-base transition shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Ariza yuborish</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-dark-950 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-gold-500 flex items-center justify-center text-dark-950 font-bold text-lg">A</div>
+                        <span class="font-serif text-lg font-bold text-white">APEX <span class="text-gold-500">MOTORS</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-xs leading-relaxed">
+                        Premium toifadagi avtomobillar savdosi, rasmiy kafolat va yuqori sifatli servis markazi.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Tezkor havolalar</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-gold-400 transition">Bosh sahifa</a></li>
+                        <li><a href="#catalog" class="hover:text-gold-400 transition">Avtomobillar katalogi</a></li>
+                        <li><a href="#features" class="hover:text-gold-400 transition">Afzalliklar</a></li>
+                        <li><a href="#contact" class="hover:text-gold-400 transition">Test-drayv va Aloqa</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Ijtimoiy tarmoqlar</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-dark-800 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold-400 hover:border-gold-500/40 transition">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-dark-800 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold-400 hover:border-gold-500/40 transition">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-dark-800 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold-400 hover:border-gold-500/40 transition">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-dark-800 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold-400 hover:border-gold-500/40 transition">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Apex Motors. Barcha huquqlar himoyalangan.</p>
+                <p>Samarqand, O'zbekiston</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. CAR DETAILS MODAL -->
+    <div id="carModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-900 border border-white/15 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-fade-in">
+            <!-- Close Button -->
+            <button id="closeModal" aria-label="Yopish" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-dark-950/80 border border-white/15 text-white hover:text-gold-400 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (alert() o'rniga) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden items-center gap-3 px-5 py-4 rounded-xl bg-dark-800 border border-gold-500/50 text-white shadow-2xl max-w-sm">
+        <div class="w-9 h-9 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="text-sm font-semibold" id="toastTitle">Muvaffaqiyatli!</p>
+            <p class="text-xs text-gray-300 mt-0.5" id="toastMessage">Arizangiz qabul qilindi.</p>
+        </div>
+    </div>
+
+    <script>
+        // Avtomobillar ma'lumotlar bazasi (haqiqiy Unsplash rasmlari bilan)
+        const carsData = [
+            {
+                id: 1,
+                name: "BMW M5 Competition",
+                category: "Sedan",
+                year: 2025,
+                price: 128000,
+                fuel: "Benzin (4.4L V8)",
+                transmission: "Avtomat (8-pog'onali)",
+                power: "625 ot kuchi",
+                acceleration: "3.3 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (xDrive)",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85",
+                description: "Ajoyib dinamika va biznes-klass qulayligini o'zida mujassam etgan afsonaviy sport sedani."
+            },
+            {
+                id: 2,
+                name: "Mercedes-Benz G 63 AMG",
+                category: "SUV",
+                year: 2026,
+                price: 215000,
+                fuel: "Benzin (4.0L V8 Biturbo)",
+                transmission: "Avtomat (9G-TRONIC)",
+                power: "585 ot kuchi",
+                acceleration: "4.5 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (4MATIC)",
+                image: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=900&q=85",
+                description: "Dunyoning eng mashhur va nufuzli yo'ltanlamas avtomobili. Betakror dizayn va cheksiz quvvat."
+            },
+            {
+                id: 3,
+                name: "Porsche 911 Carrera S",
+                category: "Sportkar",
+                year: 2025,
+                price: 162000,
+                fuel: "Benzin (3.0L Twin-Turbo)",
+                transmission: "PDK (8-pog'onali)",
+                power: "450 ot kuchi",
+                acceleration: "3.5 sek (0-100 km/soat)",
+                drive: "Orqa uzatma (RWD)",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
+                description: "Tezlik va boshqaruv aniqligi standarti. Har bir burilishda haqiqiy sportkar hissini beradi."
+            },
+            {
+                id: 4,
+                name: "Tesla Model S Plaid",
+                category: "Elektromobil",
+                year: 2026,
+                price: 98500,
+                fuel: "Elektr (100 kVt·soat)",
+                transmission: "Reduktor (1-pog'onali)",
+                power: "1020 ot kuchi",
+                acceleration: "2.1 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (AWD)",
+                image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=85",
+                description: "Bir zaryadda 630 km masofa bosib o'tuvchi, dunyodagi eng tez seriyali elektromobil."
+            },
+            {
+                id: 5,
+                name: "Audi RS7 Sportback",
+                category: "Sedan",
+                year: 2025,
+                price: 139000,
+                fuel: "Benzin (4.0L V8 TFSI)",
+                transmission: "Tiptronic (8-pog'onali)",
+                power: "600 ot kuchi",
+                acceleration: "3.6 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (quattro)",
+                image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85",
+                description: "Agresiv ko'rinish, keng salon va aqlbovar qilmas quvvatga ega zamonaviy liftbek."
+            },
+            {
+                id: 6,
+                name: "Toyota Land Cruiser 300",
+                category: "SUV",
+                year: 2025,
+                price: 92000,
+                fuel: "Benzin (3.5L V6 Twin-Turbo)",
+                transmission: "Avtomat (10-pog'onali)",
+                power: "415 ot kuchi",
+                acceleration: "6.7 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (4WD)",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85",
+                description: "Ishonchlilik ramzi. Ham shahar ko'chalarida, ham eng og'ir yo'lsizlikda beqiyos hamroh."
+            },
+            {
+                id: 7,
+                name: "Porsche Taycan Turbo",
+                category: "Elektromobil",
+                year: 2026,
+                price: 145000,
+                fuel: "Elektr (93.4 kVt·soat)",
+                transmission: "Avtomat (2-pog'onali)",
+                power: "680 ot kuchi",
+                acceleration: "3.2 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (AWD)",
+                image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=85",
+                description: "Porsche ruhidagi elektr sportkari. Ultra tez zaryadlash va premium interyer."
+            },
+            {
+                id: 8,
+                name: "Mercedes-AMG GT",
+                category: "Sportkar",
+                year: 2025,
+                price: 174000,
+                fuel: "Benzin (4.0L V8 Biturbo)",
+                transmission: "Avtomat (9-pog'onali)",
+                power: "585 ot kuchi",
+                acceleration: "3.2 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (4MATIC+)",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85",
+                description: "Poyga trassasidan ilhomlanib yaratilgan, ko'zni qamashtiruvchi nemis sportkari."
+            },
+            {
+                id: 9,
+                name: "Range Rover Autobiography",
+                category: "SUV",
+                year: 2026,
+                price: 185000,
+                fuel: "Benzin / Gibrid (4.4L V8)",
+                transmission: "Avtomat (8-pog'onali)",
+                power: "530 ot kuchi",
+                acceleration: "4.6 sek (0-100 km/soat)",
+                drive: "To'liq uzatma (AWD)",
+                image: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=900&q=85",
+                description: "Britancha hashamat va sokinlikning eng yuqori darajasi. Keng va shinam salon."
+            }
+        ];
+
+        const carsGrid = document.getElementById('carsGrid');
+        const noResults = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const clientCarSelect = document.getElementById('clientCar');
+        const carModal = document.getElementById('carModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModal');
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        let activeCategory = 'all';
+
+        // Format price
+        function formatPrice(num) {
+            return '$' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        // Toast notification
+        function showToast(title, message) {
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+
+        // Populate select dropdown
+        carsData.forEach(car => {
+            const option = document.createElement('option');
+            option.value = car.name;
+            option.textContent = `${car.name} (${formatPrice(car.price)})`;
+            clientCarSelect.appendChild(option);
+        });
+
+        // Render Cars
+        function renderCars() {
+            const query = searchInput.value.toLowerCase().trim();
+            const filtered = carsData.filter(car => {
+                const matchCategory = activeCategory === 'all' || car.category === activeCategory;
+                const matchSearch = car.name.toLowerCase().includes(query) || car.category.toLowerCase().includes(query) || car.fuel.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            carsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            filtered.forEach(car => {
+                const card = document.createElement('div');
+                card.className = 'bg-dark-900 rounded-2xl overflow-hidden border border-white/10 card-hover flex flex-col';
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-dark-800">
+                        <img src="${car.image}" alt="${car.name}" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                             onerror="this.src='https://placehold.co/800x500/15151C/D4AF37?text=${encodeURIComponent(car.name)}'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-dark-950/80 backdrop-blur-md border border-white/10 text-gold-400 text-xs font-semibold">
+                            ${car.category}
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-dark-950/80 backdrop-blur-md text-white text-xs font-medium">
+                            ${car.year}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-3">${car.name}</h3>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs text-gray-400 mb-5">
+                            <div class="flex items-center gap-2 bg-dark-800 px-2.5 py-2 rounded-lg">
+                                <i class="fa-solid fa-gas-pump text-gold-400"></i>
+                                <span class="truncate">${car.fuel.split(' ')[0]}</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-dark-800 px-2.5 py-2 rounded-lg">
+                                <i class="fa-solid fa-gears text-gold-400"></i>
+                                <span class="truncate">${car.transmission.split(' ')[0]}</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-gray-400 block">Narxi</span>
+                                <span class="text-xl font-bold text-gold-400">${formatPrice(car.price)}</span>
+                            </div>
+                            <button onclick="openCarModal(${car.id})" 
+                                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-dark-950 text-white text-sm font-semibold transition">
+                                Batafsil
+                            </button>
+                        </div>
+                    </div>
+                `;
+                carsGrid.appendChild(card);
+            });
+        }
+
+        // Open Car Modal
+        window.openCarModal = function(id) {
+            const car = carsData.find(c => c.id === id);
+            if (!car) return;
+
+            modalContent.innerHTML = `
+                <div class="h-64 md:h-full min-h-[260px] bg-dark-800">
+                    <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/800x600/15151C/D4AF37?text=${encodeURIComponent(car.name)}'">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-semibold mb-3">${car.category} • ${car.year}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">${car.name}</h3>
+                        <p class="text-2xl font-bold text-gold-400 mb-4">${formatPrice(car.price)}</p>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">${car.description}</p>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs mb-6">
+                            <div class="p-3 rounded-xl bg-dark-800 border border-white/5">
+                                <span class="text-gray-400 block mb-0.5">Dvigatel / Yoqilg'i</span>
+                                <span class="text-white font-semibold">${car.fuel}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-800 border border-white/5">
+                                <span class="text-gray-400 block mb-0.5">Uzatmalar qutisi</span>
+                                <span class="text-white font-semibold">${car.transmission}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-800 border border-white/5">
+                                <span class="text-gray-400 block mb-0.5">Quvvati</span>
+                                <span class="text-white font-semibold">${car.power}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-800 border border-white/5">
+                                <span class="text-gray-400 block mb-0.5">0-100 km/soat</span>
+                                <span class="text-white font-semibold">${car.acceleration}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="bookCarFromModal('${car.name}')" 
+                            class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-steering-wheel"></i>
+                        <span>Test-drayvga yozilish / Xarid qilish</span>
+                    </button>
+                </div>
+            `;
+
+            carModal.classList.remove('hidden');
+            carModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        // Book from modal
+        window.bookCarFromModal = function(carName) {
+            closeModal();
+            clientCarSelect.value = carName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('clientName').focus();
+        };
+
+        // Close Modal
+        function closeModal() {
+            carModal.classList.add('hidden');
+            carModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        carModal.addEventListener('click', (e) => {
+            if (e.target === carModal) closeModal();
+        });
+
+        // Filter Buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-dark-950', 'font-semibold');
+                    b.classList.add('bg-dark-800', 'text-gray-300', 'border', 'border-white/10');
+                });
+                btn.classList.add('bg-gold-500', 'text-dark-950', 'font-semibold');
+                btn.classList.remove('bg-dark-800', 'text-gray-300', 'border', 'border-white/10');
+                activeCategory = btn.dataset.category;
+                renderCars();
+            });
+        });
+
+        // Search Input
+        searchInput.addEventListener('input', renderCars);
+
+        // Mobile Menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Contact Form Submit
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const car = clientCarSelect.value !== 'Tanlanmagan' ? clientCarSelect.value : 'Avtomobil';
+            showToast('Arizangiz qabul qilindi!', `Rahmat, ${name}! ${car} bo'yicha menejerimiz tez orada bog'lanadi.`);
+            contactForm.reset();
+        });
+
+        // Initial render
+        renderCars();
+    </script>
+</body>
+</html>
